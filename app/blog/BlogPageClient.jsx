@@ -63,11 +63,20 @@ export default function BlogPageClient({ posts }) {
             Insights & Intelligence
           </span>
           <h1 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">
+<<<<<<< HEAD
             The Coast <span className="text-reef italic">Is</span> Clear
           </h1>
           <p className="text-muted max-w-2xl mx-auto text-lg leading-relaxed">
             Where Florida real estate logic meets full-stack precision.
             Engineering the Emerald Coast lifestyle, one entry at a time.
+=======
+            The Coast Is <span className="text-reef italic">Clear</span>
+          </h1>
+          <p className="text-muted max-w-2xl mx-auto text-lg leading-relaxed">
+            Okaloosa County real estate, explained with real numbers — PCS and
+            BAH, flood zones, insurance, and market moves across Fort Walton
+            Beach, Destin, Niceville, and Crestview.
+>>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
           </p>
         </m.div>
 
