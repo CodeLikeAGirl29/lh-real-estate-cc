@@ -22,6 +22,11 @@ const frontmatterSchema = z.object({
   published: z.boolean().default(true),
   coverImage: z.string().optional(),
   coverAlt: z.string().optional(),
+  /** Search-focused title/description; the on-page headline keeps `title`. */
+  seoTitle: z.string().max(100).optional(),
+  seoDescription: z.string().max(200).optional(),
+  /** ISO date of the last meaningful edit, for dateModified / sitemap. */
+  updated: z.string().optional(),
 });
 
 export interface Post {
@@ -35,6 +40,9 @@ export interface Post {
   permalink: string;
   coverImage?: string;
   coverAlt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  updated?: string;
   /** Raw MDX body (frontmatter stripped), rendered via <MDXContent />. */
   content: string;
 }

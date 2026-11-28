@@ -2,13 +2,7 @@ import { Petrona, Public_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { LazyMotion, domAnimation } from "framer-motion";
 import FloatingContact from "./components/FloatingContact";
-import {
-  SITE_URL,
-  SITE_NAME,
-  agentSchema,
-  websiteSchema,
-  jsonLd,
-} from "@/lib/seo";
+import { SITE_URL, SITE_NAME, agentSchema, websiteSchema, jsonLd } from "@/lib/seo";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 
@@ -111,14 +105,8 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="font-sans bg-background text-foreground antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={jsonLd(agentSchema)}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={jsonLd(websiteSchema)}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(agentSchema)} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(websiteSchema)} />
         <LazyMotion features={domAnimation} strict>
           {children}
           <FloatingContact />
