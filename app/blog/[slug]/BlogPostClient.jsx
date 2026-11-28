@@ -15,7 +15,7 @@ import ShareButtons from "../../components/ShareButtons";
 import RelatedPosts from "../../components/RelatedPosts";
 import CoverImage from "../../components/CoverImage";
 
-const SITE_URL = "https://www.lindseykhoward.com";
+import { SITE_URL } from "@/lib/seo";
 
 function estimateReadTime(mdxSource) {
   const words = mdxSource.trim().split(/\s+/).length;

@@ -1,9 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import {
-  LEAD_PREFILL_EVENT,
-  readStoredPrefill,
-} from "@/lib/leadPrefill";
+import { LEAD_PREFILL_EVENT, readStoredPrefill } from "@/lib/leadPrefill";
 import {
   FaCircleCheck,
   FaEnvelope,
@@ -17,11 +14,10 @@ export default function Contact() {
   const [errorMessage, setErrorMessage] = useState("");
   const [mapLoaded, setMapLoaded] = useState(false);
 
-  // Picks up an address handed off from the Hero valuation form (see
-  // Hero.jsx) so a visitor who asks for a CMA there doesn't have to
-  // retype it here.
-  // The form is mounted long before a visitor uses the Hero or CMA tool, so
-  // we listen for a prefill event rather than reading storage once at mount.
+  // Prefill handed off from the Hero form, the CMA estimator, or a blog
+  // callout (see lib/leadPrefill.js). The form is mounted long before a
+  // visitor uses those tools, so listen for an event instead of reading
+  // storage once; storage covers arriving from another page.
   const [message, setMessage] = useState("");
   const [subject, setSubject] = useState("");
   const [source, setSource] = useState("contact");
@@ -33,7 +29,7 @@ export default function Contact() {
       if (d.subject) setSubject(d.subject);
       if (d.source) setSource(d.source);
     };
-    apply(readStoredPrefill()); // arrived from another page (e.g. a blog post)
+    apply(readStoredPrefill());
     const onPrefill = (e) => apply(e.detail);
     window.addEventListener(LEAD_PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(LEAD_PREFILL_EVENT, onPrefill);
@@ -173,14 +169,9 @@ export default function Contact() {
                     name="message"
                     placeholder="What can I help with?"
                     rows="5"
-<<<<<<< HEAD
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="px-4 pt-3 bg-transparent text-ink w-full text-sm border border-ink/20 focus:border-steel outline-0 transition-all"
-=======
-                    defaultValue={prefillMessage}
                     className="w-full rounded-lg border border-foreground/20 bg-background px-4 pt-3 text-base text-foreground placeholder:text-muted outline-0 transition-colors focus:border-reef"
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
                   />
                 </div>
 

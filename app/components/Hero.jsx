@@ -1,14 +1,9 @@
 "use client";
 
-import { prefillLead } from "@/lib/leadPrefill";
 import React, { useState } from "react";
 import Image from "next/image";
-<<<<<<< HEAD
-import { m } from "framer-motion";
-import { Search, ArrowRight } from "lucide-react";
-=======
 import Link from "next/link";
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
+import { prefillLead } from "@/lib/leadPrefill";
 
 const towns = [
   {
@@ -27,11 +22,7 @@ const towns = [
     name: "Destin",
     note: "Vacation rentals, the busiest summers, and the priciest sand in the county.",
   },
-<<<<<<< HEAD
-};
-=======
 ];
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
 
 export default function Hero() {
   const [address, setAddress] = useState("");
@@ -40,69 +31,15 @@ export default function Hero() {
     e.preventDefault();
     const trimmed = address.trim();
     if (!trimmed) return;
-    try {
-      prefillLead({
-        message: `I'd like a home value estimate for: ${trimmed}`,
-        subject: "Home value request",
-        source: "hero-cma",
-      });
-    } catch {}
+    prefillLead({
+      message: `I'd like a home value estimate for: ${trimmed}`,
+      subject: "Home value request",
+      source: "hero-cma",
+    });
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-<<<<<<< HEAD
-    <section
-      id="hero"
-      className="charcoal-section relative overflow-hidden pt-28 pb-24 lg:pt-36 lg:pb-32 border-b border-muted/20"
-    >
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-          {/* Left Column — Copy + Valuation Form */}
-          <m.div
-            variants={container}
-            initial="hidden"
-            animate="visible"
-            className="lg:col-span-6"
-          >
-            {/* Eyebrow */}
-            <m.div
-              variants={item}
-              className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted mb-5"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-reef" />
-              Now Serving Okaloosa County, FL
-            </m.div>
-
-            {/* Main Headline */}
-            <m.h1
-              variants={item}
-              className="font-display text-4xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight leading-[1.1] text-foreground"
-            >
-              Passion. Persistence.{" "}
-              <span className="text-reef">Properties.</span>
-            </m.h1>
-
-            {/* Subtitle */}
-            <m.p
-              variants={item}
-              className="mt-5 text-lg text-muted max-w-md leading-relaxed"
-            >
-              Your goals are my mission. I approach every deal with relentless
-              focus and determination, ensuring every step moves you closer to
-              success.
-            </m.p>
-
-            {/* Valuation Lead Capture — simplified to a single clean pill */}
-            <m.form
-              variants={item}
-              onSubmit={handleValuationSubmit}
-              className="mt-8 max-w-md"
-            >
-              <div className="flex flex-col sm:flex-row gap-3">
-                <div className="relative flex-grow flex items-center border border-muted/20 rounded-lg bg-surface">
-                  <Search className="absolute left-4 w-4 h-4 text-muted pointer-events-none" />
-=======
     <>
       <section id="hero" className="relative pt-16 lg:pt-[72px]">
         <div className="lg:grid lg:min-h-[calc(100svh-72px)] lg:grid-cols-2">
@@ -146,7 +83,6 @@ export default function Hero() {
                   Selling? See what your home is worth.
                 </label>
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row">
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
                   <input
                     id="hero-address"
                     type="text"
@@ -154,11 +90,7 @@ export default function Hero() {
                     autoComplete="street-address"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-<<<<<<< HEAD
-                    className="w-full pl-11 pr-4 py-3 bg-transparent text-foreground placeholder-muted focus:outline-none text-sm font-sans"
-=======
                     className="min-w-0 flex-1 rounded-full border border-foreground/20 bg-background px-5 py-3.5 text-base text-foreground placeholder:text-muted focus:border-reef focus:outline-none"
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
                     required
                   />
                   <button
@@ -168,64 +100,6 @@ export default function Hero() {
                     Get my home value
                   </button>
                 </div>
-<<<<<<< HEAD
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-lg bg-reef hover:brightness-110 active:scale-[0.98] text-background font-semibold text-sm transition-all duration-150 shrink-0 cursor-pointer"
-                >
-                  Get CMA <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </m.form>
-
-            {/* Trust microcopy — direct-line positioning instead of a
-                team/logo strip, since this is a solo practice */}
-            <m.div variants={item} className="mt-8 flex items-center gap-3">
-              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-muted/20">
-                <Image
-                  src="/images/lindsey-profile.jpg"
-                  alt="Lindsey Howard"
-                  fill
-                  sizes="36px"
-                  className="object-cover"
-                />
-              </div>
-              <p className="text-sm text-muted">
-                Direct line with Lindsey — no call center, no hand-offs.{" "}
-                <a
-                  href="#contact"
-                  className="text-reef hover:underline font-medium"
-                >
-                  Tell me about your move
-                </a>
-              </p>
-            </m.div>
-          </m.div>
-
-          {/* Right Column — Clean Framed Photo */}
-          <div className="lg:col-span-6">
-            <m.div
-              initial={{ opacity: 0, scale: 0.97, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.25,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="relative w-full"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-muted/20">
-                <Image
-                  src="/images/hero-img.png"
-                  alt="Aerial view of the turquoise Emerald Coast waters near Fort Walton Beach, FL"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 560px"
-                  className="object-cover"
-                />
-              </div>
-            </m.div>
-=======
                 <p className="mt-3 text-sm text-muted">
                   Free, no obligation. I price it against real sold homes from
                   the local MLS.
@@ -242,7 +116,6 @@ export default function Hero() {
                 </Link>
               </p>
             </div>
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
           </div>
         </div>
       </section>

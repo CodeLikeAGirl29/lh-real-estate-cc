@@ -368,7 +368,6 @@ export default function CMAEstimator() {
           </div>
           <a
             href="#contact"
-<<<<<<< HEAD
             onClick={() => {
               const compLines = comps
                 .filter((c) => Number(c.price) > 0 && Number(c.sqft) > 0)
@@ -378,16 +377,15 @@ export default function CMAEstimator() {
                 subject: "Verified CMA request",
                 source: "cma-estimator",
                 message:
-                  `I'd like a verified CMA. My ballpark from the estimator: ${currency(results.low)} - ${currency(results.high)} (mid ${currency(results.mid)}).\n` +
+                  (results.count > 0
+                    ? `I'd like a verified CMA. My ballpark from the estimator: ${currency(results.low)} - ${currency(results.high)} (mid ${currency(results.mid)}).\n`
+                    : "I'd like a verified CMA.\n") +
                   `Subject home: ${subjectSqft} sqft, ${beds} bed / ${baths} bath, ${adjustment}% adjustment.\n` +
                   (compLines ? `Comps I used:\n${compLines}\n` : "") +
                   `\nProperty address: `,
               });
             }}
-            className="corner-marks px-8 py-3 bg-signal text-ink font-bold hover:opacity-90 transition whitespace-nowrap"
-=======
             className="rounded-full px-7 py-3.5 bg-reef text-background font-semibold hover:opacity-90 transition whitespace-nowrap"
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
           >
             Get my verified CMA
           </a>

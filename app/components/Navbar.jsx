@@ -61,20 +61,6 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileMenuOpen]);
 
-<<<<<<< HEAD
-  const navLinks = [
-    { name: "Innovations", href: "/#projects" },
-    { name: "Calculator", href: "/#calculator" },
-    { name: "Home Value", href: "/#cma" },
-    { name: "Market Map", href: "/#market-map" },
-    { name: "Experience", href: "/#experience" },
-    { name: "The Coast Is Clear", href: "/blog" },
-    { name: "About", href: "/about" },
-    { name: "For Mentors", href: "/about#mentor" },
-  ];
-
-=======
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
   return (
     <>
       <header

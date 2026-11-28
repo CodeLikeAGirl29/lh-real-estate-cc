@@ -3,18 +3,13 @@ import projectContent from "@/lib/projectContent";
 import { SITE_URL, toIsoDate } from "@/lib/seo";
 
 export default function sitemap() {
-  const posts = Object.entries(blogPosts).map(([slug, post]) => ({
-    url: `${SITE_URL}/blog/${slug}`,
+  const posts = getPublishedPosts().map((post) => ({
+    url: `${SITE_URL}${post.permalink}`,
     lastModified: toIsoDate(post.updated) || toIsoDate(post.date),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
 
-<<<<<<< HEAD
-  const blogRoutes = getPublishedPosts().map((post) => ({
-    url: `${base}${post.permalink}`,
-    lastModified: post.date,
-=======
   // The blog index changes whenever the newest post does.
   const newestPost = posts
     .map((p) => p.lastModified)
@@ -38,7 +33,6 @@ export default function sitemap() {
     lastModified: toIsoDate(project.updated),
     changeFrequency: "yearly",
     priority: 0.5,
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
   }));
 
   // Entries without a known date simply omit <lastmod> — better than
