@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
-<<<<<<< HEAD
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async redirects() {
     return [
       // Merged into one comprehensive flood-zone article during the
@@ -17,10 +19,6 @@ const nextConfig = {
         permanent: true,
       },
     ];
-=======
-  images: {
-    formats: ["image/avif", "image/webp"],
->>>>>>> b474f92b1a5afb88db8d538e3fdbb569f9213f97
   },
 };
 
