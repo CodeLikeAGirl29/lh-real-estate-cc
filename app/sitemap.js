@@ -1,4 +1,4 @@
-import blogPosts from "@/lib/blogPosts";
+import { getPublishedPosts } from "@/lib/posts";
 import projectContent from "@/lib/projectContent";
 
 export default function sitemap() {
@@ -9,9 +9,9 @@ export default function sitemap() {
     lastModified: new Date(),
   }));
 
-  const blogRoutes = Object.keys(blogPosts).map((slug) => ({
-    url: `${base}/blog/${slug}`,
-    lastModified: new Date(),
+  const blogRoutes = getPublishedPosts().map((post) => ({
+    url: `${base}${post.permalink}`,
+    lastModified: post.date,
   }));
 
   const projectRoutes = Object.keys(projectContent).map((id) => ({

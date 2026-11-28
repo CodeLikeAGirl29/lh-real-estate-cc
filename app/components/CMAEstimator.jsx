@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { FaHouse, FaScaleBalanced, FaXmark } from "react-icons/fa6";
 import { m, AnimatePresence } from "framer-motion";
+import { prefillLead } from "@/lib/leadPrefill";
 
 const defaultComp = () => ({
   id: Math.random().toString(36).slice(2),
@@ -380,6 +381,21 @@ export default function CMAEstimator() {
           </div>
           <a
             href="#contact"
+            onClick={() => {
+              const compLines = comps
+                .filter((c) => Number(c.price) > 0 && Number(c.sqft) > 0)
+                .map((c) => `- ${c.label || "Comp"}: ${currency(c.price)}, ${c.sqft} sqft`)
+                .join("\n");
+              prefillLead({
+                subject: "Verified CMA request",
+                source: "cma-estimator",
+                message:
+                  `I'd like a verified CMA. My ballpark from the estimator: ${currency(results.low)} - ${currency(results.high)} (mid ${currency(results.mid)}).\n` +
+                  `Subject home: ${subjectSqft} sqft, ${beds} bed / ${baths} bath, ${adjustment}% adjustment.\n` +
+                  (compLines ? `Comps I used:\n${compLines}\n` : "") +
+                  `\nProperty address: `,
+              });
+            }}
             className="corner-marks px-8 py-3 bg-signal text-ink font-bold hover:opacity-90 transition whitespace-nowrap"
           >
             Get My Verified CMA

@@ -14,6 +14,7 @@ export async function POST(request) {
         phone: "",
         email: "system@lhrealestate.cc",
         subject: "CV Downloaded",
+        source: "system",
         message: `Someone downloaded the CV at ${timestamp}. Referring page: ${referer}`,
       }),
     });

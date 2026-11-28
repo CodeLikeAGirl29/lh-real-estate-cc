@@ -1,7 +1,7 @@
 import { Manrope, Inter, IBM_Plex_Mono } from "next/font/google";
-import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { LazyMotion, domAnimation } from "framer-motion";
+import FloatingContact from "./components/FloatingContact";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 
@@ -111,11 +111,9 @@ export default function RootLayout({ children }) {
         <LazyMotion features={domAnimation} strict>
           {children}
         </LazyMotion>
-        import FloatingContact from "./components/FloatingContact";
+        <FloatingContact />
+        {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
-
-      {/* Simply pass the ID to the component you imported */}
-      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }

@@ -1,5 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  LEAD_PREFILL_EVENT,
+  readStoredPrefill,
+} from "@/lib/leadPrefill";
 import {
   FaCircleCheck,
   FaEnvelope,
@@ -16,17 +20,24 @@ export default function Contact() {
   // Picks up an address handed off from the Hero valuation form (see
   // Hero.jsx) so a visitor who asks for a CMA there doesn't have to
   // retype it here.
-  const [prefillMessage] = useState(() => {
-    if (typeof window === "undefined") return "";
-    try {
-      const storedAddress = sessionStorage.getItem("cma_address");
-      if (storedAddress) {
-        sessionStorage.removeItem("cma_address");
-        return `I'd like a home value estimate for: ${storedAddress}`;
-      }
-    } catch {}
-    return "";
-  });
+  // The form is mounted long before a visitor uses the Hero or CMA tool, so
+  // we listen for a prefill event rather than reading storage once at mount.
+  const [message, setMessage] = useState("");
+  const [subject, setSubject] = useState("");
+  const [source, setSource] = useState("contact");
+
+  useEffect(() => {
+    const apply = (d) => {
+      if (!d) return;
+      if (d.message) setMessage(d.message);
+      if (d.subject) setSubject(d.subject);
+      if (d.source) setSource(d.source);
+    };
+    apply(readStoredPrefill()); // arrived from another page (e.g. a blog post)
+    const onPrefill = (e) => apply(e.detail);
+    window.addEventListener(LEAD_PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(LEAD_PREFILL_EVENT, onPrefill);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -37,8 +48,9 @@ export default function Contact() {
       name: e.target.name.value,
       phone: e.target.phone.value,
       email: e.target.email.value,
-      subject: e.target.subject.value,
-      message: e.target.message.value,
+      subject,
+      message,
+      source,
       // Honeypot: real visitors never see or fill this field.
       company: e.target.company.value,
     };
@@ -53,6 +65,9 @@ export default function Contact() {
       if (response.ok) {
         setStatus("success");
         e.target.reset();
+        setMessage("");
+        setSubject("");
+        setSource("contact");
       } else {
         const result = await response.json().catch(() => null);
         setErrorMessage(
@@ -147,6 +162,8 @@ export default function Contact() {
                   <input
                     name="subject"
                     type="text"
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
                     placeholder="Subject"
                     className="px-4 py-3 bg-transparent text-ink w-full text-sm border border-ink/20 focus:border-steel outline-0 transition-all"
                   />
@@ -155,7 +172,8 @@ export default function Contact() {
                     name="message"
                     placeholder="Write Message"
                     rows="5"
-                    defaultValue={prefillMessage}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
                     className="px-4 pt-3 bg-transparent text-ink w-full text-sm border border-ink/20 focus:border-steel outline-0 transition-all"
                   />
                 </div>

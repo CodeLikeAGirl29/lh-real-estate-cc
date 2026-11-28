@@ -11,23 +11,28 @@
   "dependencies": {
     "@next/third-parties": "^16.2.11",
     "framer-motion": "^12.42.2",
+    "gray-matter": "^4.0.3",
     "leaflet": "^1.9.4",
     "leaflet-defaulticon-compatibility": "^0.1.2",
     "lucide-react": "^1.34.0",
     "next": "^16.2.10",
+    "next-mdx-remote": "^6.0.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-icons": "^5.7.0",
     "react-leaflet": "^5.0.0",
-    "resend": "^6.17.1"
+    "remark-gfm": "^4.0.0",
+    "resend": "^6.17.1",
+    "zod": "^4.6.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@tailwindcss/typography": "^0.5.4",
     "@types/node": "^26.1.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.10",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4",
     "typescript": "^6.0.3"
   }

@@ -5,6 +5,7 @@ import Collections from "./components/Collections";
 import InvestmentCalculator from "./components/InvestmentCalculator";
 import CMAEstimator from "./components/CMAEstimator";
 import MarketMapSection from "./components/MarketMapSection";
+import MarketSnapshot from "./components/MarketSnapshot";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -18,6 +19,7 @@ export default function Home() {
       <Collections />
       <InvestmentCalculator />
       <CMAEstimator />
+      <MarketSnapshot />
       <MarketMapSection />
       <Experience />
       <Contact />

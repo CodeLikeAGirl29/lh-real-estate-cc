@@ -2,6 +2,24 @@ import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { parseContactPayload } from "@/lib/validate";
 
+// User input goes into an HTML email body, so escape it first.
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+const SOURCE_LABELS = {
+  contact: "Contact form",
+  "hero-cma": "Hero home-value form",
+  "cma-estimator": "CMA estimator",
+  "blog-cta": "Blog CMA callout",
+  system: "System alert",
+};
+
 let resend;
 function getResendClient() {
   if (!resend) {
@@ -59,22 +77,23 @@ export async function POST(req) {
       );
     }
 
-    const { name, email, phone, subject, message } = parsed.data;
+    const { name, email, phone, subject, message, source } = parsed.data;
 
     const data = await getResendClient().emails.send({
       from: "LH Real Estate <onboarding@resend.dev>",
       to: ["lindsey.howard.re@outlook.com"],
       replyTo: email,
-      subject: `Lead: ${subject}`,
+      subject: `Lead [${SOURCE_LABELS[source]}]: ${subject.replace(/[\r\n]+/g, " ")}`,
       html: `
     <h2>New Lead Details</h2>
-    <p><strong>Name:</strong> ${name}</p>
-    <p><strong>Email:</strong> ${email}</p>
-    <p><strong>Phone:</strong> ${phone}</p>
-    <p><strong>Subject:</strong> ${subject}</p>
+    <p><strong>Source:</strong> ${esc(SOURCE_LABELS[source])}</p>
+    <p><strong>Name:</strong> ${esc(name)}</p>
+    <p><strong>Email:</strong> ${esc(email)}</p>
+    <p><strong>Phone:</strong> ${esc(phone)}</p>
+    <p><strong>Subject:</strong> ${esc(subject)}</p>
     <hr />
     <p><strong>Message:</strong></p>
-    <p>${message}</p>
+    <p>${esc(message).replace(/\n/g, "<br />")}</p>
   `,
     });
 
