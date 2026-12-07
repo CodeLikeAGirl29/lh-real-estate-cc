@@ -190,6 +190,62 @@ Combining coastal structural showcases with practical financial and regulatory t
       </>
     ),
   },
+  "proppulse-fl": {
+    title: "PropPulse FL: Contract Deadlines and Seller Net Sheets",
+    description:
+      "A Next.js tool for Florida real estate agents that calculates FAR/BAR contract deadlines, including weekend and holiday rollovers, and builds seller net sheets.",
+    tags: "#PropTech #NextJS #RealEstate #Florida",
+    image: "/images/proppulse-fl.svg",
+    githubUrl: "https://github.com/CodeLikeAGirl29/proppulse-fl",
+    content: (
+      <>
+        <p className="mb-6 text-foreground/80 text-lg leading-relaxed text-xl text-foreground/85">
+          A Florida purchase contract runs on a clock. Inspection period,
+          financing, title, closing: each one is a date, and missing one can
+          cost a client real money. <strong>PropPulse FL</strong> exists so
+          those dates are calculated, not eyeballed off a calendar at 9 p.m.
+        </p>
+
+        <h3 className="font-display text-3xl font-semibold text-foreground mb-4 mt-12">
+          Deadlines That Know About Weekends
+        </h3>
+        <p className="mb-6 text-foreground/80 text-lg">
+          The standard FAR/BAR contract has rules for how time periods are
+          counted, and what happens when a deadline lands on a weekend or a
+          national legal holiday. Those rollovers are exactly where people slip.
+          PropPulse takes the effective date and the contract terms and lays the
+          timeline out so the real deadline is the one on the screen.
+        </p>
+
+        <h3 className="font-display text-3xl font-semibold text-foreground mb-4 mt-12">
+          Seller Net Sheets Without the Spreadsheet
+        </h3>
+        <p className="mb-6 text-foreground/80 text-lg">
+          Sellers do not ask &quot;what&apos;s my price?&quot; They ask &quot;what
+          do I walk away with?&quot; The net sheet side of the app turns a
+          sale price into an estimated bottom line, so the listing conversation
+          starts with the number that actually matters.
+        </p>
+
+        <div className="my-12 rounded-[14px] bg-paper p-8">
+          <p className="font-display text-ink text-2xl font-semibold mb-2">
+            Built by an agent, for agents.
+          </p>
+          <p className="text-ink/75 text-base leading-relaxed">
+            I built this because I needed it. Contract dates and net sheets are
+            the two places a new agent can lose a client&apos;s trust fastest,
+            and both are just careful math with the right rules behind it.
+          </p>
+        </div>
+
+        <p className="mb-6 text-foreground/80 text-lg">
+          Estimates are estimates. Contract deadlines should always be checked
+          against the signed contract and with your broker, and net sheets are
+          not a substitute for a title company&apos;s closing figures.
+        </p>
+      </>
+    ),
+  },
   "shadow-slate": {
     title: "Shadow + Slate: Engineering Interactive Space Curation",
     description:

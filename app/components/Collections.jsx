@@ -24,6 +24,14 @@ const projects = [
     image: "/images/dock-and-dune.png",
   },
   {
+    id: "proppulse-fl",
+    title: "PropPulse FL: Contract Deadlines and Seller Net Sheets",
+    date: "December 2026",
+    desc: "A Next.js tool for Florida agents that works out FAR/BAR contract deadlines (including weekend and holiday rollovers) and builds seller net sheets, so the dates and the dollars are never a guess.",
+    image: "/images/proppulse-fl.svg",
+    tags: "PropTech / Agent Tool",
+  },
+  {
     id: "shadow-slate",
     title: "Shadow + Slate: Engineering Interactive Space Curation",
     date: "May 2026",
