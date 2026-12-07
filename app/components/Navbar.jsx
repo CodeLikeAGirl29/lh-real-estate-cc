@@ -13,6 +13,8 @@ const navLinks = [
   { name: "Home value", href: "/#cma", desktop: true },
   { name: "Payment calculator", href: "/#calculator", desktop: true },
   { name: "Neighborhoods", href: "/#market-map", desktop: true },
+  // plain: a static page in /public, so it loads as a full page, not via <Link>
+  { name: "PCS planner", href: "/pcs", desktop: true, plain: true },
   { name: "Blog", href: "/blog", desktop: true },
   { name: "About", href: "/about", desktop: true },
   { name: "Projects", href: "/#projects" },
@@ -84,15 +86,18 @@ export default function Navbar() {
 
           {/* Desktop links */}
           <div className="hidden items-center gap-x-6 xl:flex">
-            {navLinks.filter((link) => link.desktop).map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="whitespace-nowrap text-[0.9375rem] text-foreground/75 underline-offset-[6px] decoration-reef decoration-2 transition-colors hover:text-foreground hover:underline"
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.filter((link) => link.desktop).map((link) => {
+              const Tag = link.plain ? "a" : Link;
+              return (
+                <Tag
+                  key={link.name}
+                  href={link.href}
+                  className="whitespace-nowrap text-[0.9375rem] text-foreground/75 underline-offset-[6px] decoration-reef decoration-2 transition-colors hover:text-foreground hover:underline"
+                >
+                  {link.name}
+                </Tag>
+              );
+            })}
           </div>
 
           <div className="hidden items-center gap-x-5 xl:flex">
@@ -166,16 +171,19 @@ export default function Navbar() {
               </div>
 
               <nav aria-label="Mobile" className="mt-8 flex flex-col">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="border-b border-foreground/10 py-4 font-display text-2xl text-foreground hover:text-reef"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
+                {navLinks.map((link) => {
+                  const Tag = link.plain ? "a" : Link;
+                  return (
+                    <Tag
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="border-b border-foreground/10 py-4 font-display text-2xl text-foreground hover:text-reef"
+                    >
+                      {link.name}
+                    </Tag>
+                  );
+                })}
               </nav>
 
               <div className="mt-10 flex flex-col gap-3">

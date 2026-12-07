@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedin, FaFacebook } from "react-icons/fa6";
 
 const links = [
   { name: "About", href: "/about" },
+  { name: "PCS planner", href: "/pcs", plain: true },
   { name: "The Coast Is Clear blog", href: "/blog" },
   { name: "Projects", href: "/#projects" },
   { name: "Experience", href: "/#experience" },
@@ -40,13 +41,16 @@ export default function Footer() {
 
         <nav aria-label="Footer" className="lg:col-span-3">
           <ul className="space-y-3">
-            {links.map((link) => (
-              <li key={link.name}>
-                <Link href={link.href} className="text-white/80 hover:text-white hover:underline underline-offset-4">
-                  {link.name}
-                </Link>
-              </li>
-            ))}
+            {links.map((link) => {
+              const Tag = link.plain ? "a" : Link;
+              return (
+                <li key={link.name}>
+                  <Tag href={link.href} className="text-white/80 hover:text-white hover:underline underline-offset-4">
+                    {link.name}
+                  </Tag>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

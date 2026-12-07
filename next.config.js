@@ -18,6 +18,10 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // The PCS planner is a standalone page in public/pcs.html, served at /pcs.
+  async rewrites() {
+    return [{ source: "/pcs", destination: "/pcs.html" }];
+  },
   async redirects() {
     return Object.entries(BLOG_REDIRECTS).map(([from, to]) => ({
       source: `/blog/${from}`,

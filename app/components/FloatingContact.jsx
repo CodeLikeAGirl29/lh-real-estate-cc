@@ -24,7 +24,7 @@ export default function FloatingContact() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-72 rounded-[14px] border border-foreground/10 bg-background p-5 shadow-[0_12px_32px_-12px_rgba(12,34,32,0.35)]"
+            className="w-72 rounded-[14px] border border-foreground/10 bg-background p-5 shadow-[0_12px_32px_-12px_rgba(36,27,51,0.35)]"
             role="dialog"
             aria-label="Contact Lindsey Howard"
           >
@@ -72,7 +72,7 @@ export default function FloatingContact() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close contact popup" : "Open contact popup"}
         aria-expanded={open}
-        className="flex size-14 items-center justify-center rounded-full bg-reef text-background shadow-[0_8px_20px_-8px_rgba(12,34,32,0.5)]"
+        className="flex size-14 items-center justify-center rounded-full bg-reef text-background shadow-[0_8px_20px_-8px_rgba(36,27,51,0.5)]"
       >
         {open ? (
           <FaXmark className="size-5" />

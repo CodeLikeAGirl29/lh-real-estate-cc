@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCS Planner for Eglin &amp; Hurlburt | Lindsey Howard, eXp Realty</title>
+<meta name="description" content="Free PCS planner for military families moving to or from Eglin AFB, Hurlburt Field and Duke Field: what your 2026 BAH buys with a VA loan, sell vs. rent, and a move timeline from your report date.">
+<link rel="canonical" href="https://lindseykhoward.com/pcs">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday money tool for military families: calm, exact, a little rugged
+   IDEA a PCS moving crate: stencilled lettering and a strip of coral packing tape
+   PICTURE the live answer drawn large: a BAH "crate" filled by the payment parts, or sell vs rent crates side by side
+   COLOUR lindseykhoward.com "Sunset on the Sound": ink-plum band, white ground, seafoam panels, coral accent; dusk plum at night
+   TYPE Saira Stencil One for the title and the one result number, Public Sans for everything else
+   LAYOUT laptop: inputs left, result right in each mode, then the timeline as a dated list; phone: title, result, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1424);--ink:light-dark(#241b33,#f1ecf4);--soft:light-dark(#5e5468,#b3a8bd);--rule:light-dark(#e4dde8,#3a2d4d);--sea:light-dark(#241b33,#2a2038);--sea-d:light-dark(#b93c29,#ff8a73);--sand:light-dark(#d9efe9,#14302e);--tape:light-dark(#e8604c,#ff8a73);--warn:light-dark(#8a5a00,#f3b33d);--panel:light-dark(#ffffff,#221a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.01em}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#fff;padding-bottom:0}
+.top h1{font-family:"Saira Stencil One","Public Sans",sans-serif;font-weight:400;font-size:clamp(34px,6vw,58px);line-height:1.02;text-wrap:balance;max-width:16ch}
+.top p{margin:12px 0 0;max-width:60ch;font-size:17px;color:#e9e2ef}
+.home{display:inline-block;margin-bottom:18px;color:#ffb3a5;font-weight:600;text-decoration:none;min-height:44px;line-height:44px}
+.home:hover{text-decoration:underline;text-underline-offset:4px}
+.modes{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
+.modes button{border:0;cursor:pointer;padding:14px 20px 16px;border-radius:10px 10px 0 0;background:#3a2d4d;color:#e9e2ef;font-weight:600;font-size:16px;min-height:48px}
+.modes button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.modes button:hover{color:#fff}
+.modes button[aria-selected=true]:hover{color:var(--ink)}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <a class="home" href="/">&larr; Lindsey Howard, eXp Realty</a>
+    <h1>PCS planner for the Emerald Coast</h1>
+    <p>For military families moving to or from Eglin AFB, Hurlburt Field and Duke Field. Work out what BAH buys here, or whether to sell or rent the home you're leaving, then get a move timeline built from your report date.</p>
+    <div class="modes" role="tablist" aria-label="Which way are you moving?">
+      <button role="tab" id="tab-in" aria-controls="in" aria-selected="true">I'm PCSing here</button>
+      <button role="tab" id="tab-out" aria-controls="out" aria-selected="false">I'm PCSing out</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.inputs{background:var(--sand);border-radius:12px;padding:20px}
+.inputs h2{font-size:18px;margin-bottom:14px}
+.f{margin-bottom:14px}
+.f label,.f .lab{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.f small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.in{position:relative}
+.in input,.in select{width:100%;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);padding:0 12px;font-size:16px}
+.in.pre input{padding-left:24px}.in.suf input{padding-right:44px}
+.in .a{position:absolute;top:0;bottom:0;display:flex;align-items:center;color:var(--soft);font-size:14px;pointer-events:none}
+.in .a.l{left:11px}.in .a.r{right:11px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;min-height:44px;padding:6px 8px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.2}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--sea);flex:none}
+.out{border:2px solid var(--ink);border-radius:12px;padding:clamp(18px,2.5vw,28px);position:relative;background:var(--panel)}
+.out::before,.out::after{content:"";position:absolute;top:-2px;bottom:-2px;width:34px;background:var(--tape);opacity:.9}
+.out::before{left:calc(50% - 17px);top:-2px;height:18px;bottom:auto;border-radius:0 0 3px 3px}
+.out::after{display:none}
+.big{font-family:"Saira Stencil One","Public Sans",sans-serif;font-size:clamp(44px,8vw,84px);line-height:1;color:var(--sea-d);margin:6px 0 8px}
+.lede{font-size:17px;max-width:46ch;margin:0}
+.lede b{font-weight:700}
+.crate{margin:22px 0 6px}
+.crate .bar{display:flex;height:64px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--ink) 8%,transparent) 8px 10px)}
+.crate .bar div{height:100%;transition:width .35s ease}
+.crate .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+.legend{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:14px}
+.legend li{display:flex;gap:8px;align-items:baseline}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none;transform:translateY(1px)}
+.legend span{color:var(--soft)}
+.legend b{margin-left:auto}
+table.sum{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+.sum td{padding:9px 0;border-top:1px solid var(--rule)}
+.sum td:last-child{text-align:right}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0}
+.flag{font-size:14px;margin:14px 0 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--tape) 13%,transparent);color:var(--warn)}
+.flag:empty{display:none}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:8px}
+.box{border:2px solid var(--ink);border-radius:8px;padding:14px;display:flex;flex-direction:column}
+.box h3{font-size:15px;font-weight:600;color:var(--soft)}
+.box .v{font-family:"Saira Stencil One","Public Sans",sans-serif;font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:6px 0 10px}
+.box .meter{height:12px;border-radius:3px;background:var(--sand);overflow:hidden;margin-top:auto}
+.box .meter div{height:100%;transition:width .35s ease}
+.box.win{border-color:var(--tape)}
+.box.win h3::after{content:"More cash";display:block;font-size:13px;font-weight:700;color:var(--sea-d);margin-top:2px}
+[hidden]{display:none!important}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
+@media(max-width:420px){.vs{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main>
+<section class="band" id="in" role="tabpanel" aria-labelledby="tab-in">
+  <div class="wrap tool">
+    <form class="inputs" id="fin" autocomplete="off">
+      <h2>Your orders and loan</h2>
+      <div class="row2">
+        <div class="f"><label for="grade">Pay grade</label><div class="in"><select id="grade"></select></div></div>
+        <div class="f"><span class="lab" id="dep-l">Dependents</span><div class="seg" role="group" aria-labelledby="dep-l"><button type="button" data-dep="1" aria-pressed="true">With</button><button type="button" data-dep="0" aria-pressed="false">Without</button></div></div>
+      </div>
+      <div class="f"><label for="extra">Extra you'll add each month</label><div class="in pre"><span class="a l">$</span><input id="extra" type="number" inputmode="numeric" min="0" step="50"></div><small>On top of BAH. Leave at 0 to stay inside BAH.</small></div>
+      <div class="f"><span class="lab" id="use-l">VA loan use</span><div class="seg" role="group" aria-labelledby="use-l"><button type="button" data-use="first" aria-pressed="true">First time</button><button type="button" data-use="sub" aria-pressed="false">Used before</button><button type="button" data-use="ex" aria-pressed="false">Exempt</button></div><small>Exempt: you get VA disability compensation, among other cases.</small></div>
+      <div class="row2">
+        <div class="f"><label for="rate">Interest rate</label><div class="in suf"><input id="rate" type="number" inputmode="decimal" min="0" max="15" step="0.125"><span class="a r">%</span></div></div>
+        <div class="f"><label for="down">Down payment</label><div class="in suf"><input id="down" type="number" inputmode="decimal" min="0" max="50" step="1"><span class="a r">%</span></div></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="ins">Insurance</label><div class="in pre suf"><span class="a l">$</span><input id="ins" type="number" inputmode="numeric" min="0" step="100"><span class="a r">/yr</span></div></div>
+        <div class="f"><label for="hoa">HOA</label><div class="in pre suf"><span class="a l">$</span><input id="hoa" type="number" inputmode="numeric" min="0" step="10"><span class="a r">/mo</span></div></div>
+      </div>
+      <div class="f"><label for="mill">Property tax rate</label><div class="in suf"><input id="mill" type="number" inputmode="decimal" min="0" max="30" step="0.1"><span class="a r">mills</span></div><small>Okaloosa runs about 10 to 13 mills depending on the city and fire district.</small></div>
+    </form>
+
+    <div class="out" aria-live="polite">
+      <p class="lede" id="in-lede"></p>
+      <div class="big num" id="in-price">$0</div>
+      <p class="lede" id="in-sub"></p>
+      <div class="crate" aria-hidden="true">
+        <div class="bar" id="in-bar"></div>
+        <div class="scale"><span>$0</span><span class="num" id="in-cap"></span></div>
+      </div>
+      <ul class="legend" id="in-leg"></ul>
+      <table class="sum"><tbody id="in-sum"></tbody></table>
+      <p class="note">Example: an E-6 with dependents. Taxes include Florida's homestead exemption, which you can claim once the home is your primary residence. This is an estimate, not a loan approval.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="out" role="tabpanel" aria-labelledby="tab-out" hidden>
+  <div class="wrap tool">
+    <form class="inputs" id="fout" autocomplete="off">
+      <h2>The home you're leaving</h2>
+      <div class="row2">
+        <div class="f"><label for="val">Home value</label><div class="in pre"><span class="a l">$</span><input id="val" type="number" inputmode="numeric" min="0" step="5000"></div></div>
+        <div class="f"><label for="bal">Loan balance</label><div class="in pre"><span class="a l">$</span><input id="bal" type="number" inputmode="numeric" min="0" step="1000"></div></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="orate">Loan rate</label><div class="in suf"><input id="orate" type="number" inputmode="decimal" min="0" max="15" step="0.125"><span class="a r">%</span></div></div>
+        <div class="f"><label for="pi">Principal + interest</label><div class="in pre"><span class="a l">$</span><input id="pi" type="number" inputmode="numeric" min="0" step="10"></div></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="tih">Taxes, insurance, HOA</label><div class="in pre"><span class="a l">$</span><input id="tih" type="number" inputmode="numeric" min="0" step="10"></div><small>Per month</small></div>
+        <div class="f"><label for="rent">Expected rent</label><div class="in pre"><span class="a l">$</span><input id="rent" type="number" inputmode="numeric" min="0" step="25"></div><small>Per month</small></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="mgmt">Property manager</label><div class="in suf"><input id="mgmt" type="number" inputmode="decimal" min="0" max="30" step="1"><span class="a r">%</span></div></div>
+        <div class="f"><label for="keep">Repairs and vacancy</label><div class="in suf"><input id="keep" type="number" inputmode="decimal" min="0" max="30" step="1"><span class="a r">%</span></div></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="app">Value growth</label><div class="in suf"><input id="app" type="number" inputmode="decimal" min="-10" max="15" step="0.5"><span class="a r">%/yr</span></div></div>
+        <div class="f"><label for="sc">Cost to sell</label><div class="in suf"><input id="sc" type="number" inputmode="decimal" min="0" max="15" step="0.5"><span class="a r">%</span></div><small>Commission, stamps, title</small></div>
+      </div>
+      <div class="f"><label for="yrs">Rent it for <span id="yrs-v" class="num"></span></label><input id="yrs" type="range" min="1" max="10" step="1" style="width:100%;accent-color:var(--sea);height:44px"></div>
+      <label class="chk"><input type="checkbox" id="lived"><span>We've owned and lived in it at least 2 of the last 5 years</span></label>
+    </form>
+
+    <div class="out" aria-live="polite">
+      <p class="lede" id="out-lede"></p>
+      <div class="vs">
+        <div class="box" id="b-sell"><h3>Sell before you go</h3><div class="v num" id="v-sell"></div><div class="meter"><div id="m-sell" style="background:var(--sea)"></div></div></div>
+        <div class="box" id="b-rent"><h3 id="h-rent">Rent, then sell</h3><div class="v num" id="v-rent"></div><div class="meter"><div id="m-rent" style="background:var(--tape)"></div></div></div>
+      </div>
+      <table class="sum"><tbody id="out-sum"></tbody></table>
+      <p class="flag" id="out-flag"></p>
+      <p class="note">Example numbers. Rent, taxes and insurance are held flat, and the sale cash isn't assumed to earn anything. Income tax on rent and depreciation recapture are left out, so talk to a tax pro before deciding.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{background:var(--sand)}
+.tlh{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.tlh h2{font-size:clamp(26px,3.4vw,36px)}
+.tlh p{margin:6px 0 0;color:var(--soft);max-width:56ch}
+.tlh .f{margin:0;width:200px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:6px 22px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);align-items:start}
+.steps .d{font-weight:700;font-size:20px;line-height:1.2}
+.steps .d small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.steps h3{font-size:17px;font-weight:600;line-height:1.3}
+.steps p{margin:3px 0 0;color:var(--soft);font-size:15px;max-width:62ch}
+.steps .tick{width:24px;height:24px;accent-color:var(--sea);margin-top:2px}
+.steps li.done h3,.steps li.done .d{opacity:.5;text-decoration:line-through}
+.steps li.past .d small{color:var(--warn)}
+.steps li.last .d{color:var(--sea-d)}
+@media(max-width:600px){.steps li{grid-template-columns:minmax(0,1fr) auto}.steps .d{grid-column:1/-1}}
+</style>
+<section class="band tl" aria-labelledby="tl-h">
+  <div class="wrap">
+    <div class="tlh">
+      <div><h2 id="tl-h">Your move, counted back from report day</h2><p id="tl-p"></p></div>
+      <div class="f"><label for="rnltd">Report no later than</label><div class="in"><input id="rnltd" type="date"></div></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<style>
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 34px}
+.know h3{font-size:17px;margin-bottom:6px}
+.know p{margin:0;color:var(--soft);font-size:15px}
+.bah{margin-top:30px}
+.bah summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+.bah table{border-collapse:collapse;font-size:14px;min-width:420px;width:100%;max-width:640px}
+.bah th,.bah td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right}
+.bah th:first-child,.bah td:first-child{text-align:left}
+.bah tr.me td{background:color-mix(in srgb,var(--sea) 14%,transparent);font-weight:700}
+</style>
+<section class="band" aria-labelledby="k-h">
+  <div class="wrap">
+    <h2 id="k-h" style="font-size:clamp(26px,3.4vw,36px);margin-bottom:22px">Good to know before you move</h2>
+    <div class="know">
+      <div><h3>One BAH rate for all three bases</h3><p>Eglin, Hurlburt Field and Duke Field share the Eglin AFB housing area (FL056), so your BAH is the same whichever gate you use. Commute is what changes: Crestview and Niceville sit closer to Eglin and Duke, Mary Esther and Navarre to Hurlburt.</p></div>
+      <div><h3>Renting out a Florida homestead</h3><p>A servicemember can rent out a Florida homestead without losing the homestead exemption. File the claim with the property appraiser, or have someone you authorize in writing file it for you.</p></div>
+      <div><h3>The home-sale tax clock can pause</h3><p>Normally you have to have lived in a home 2 of the 5 years before a sale for the gain to be tax-free. On qualified official extended duty, at least 50 miles away or in government quarters, you can suspend that 5-year clock for up to 10 years.</p></div>
+      <div><h3>The VA funding fee drops with money down</h3><p>First use is 2.15% of the loan with under 5% down, 1.5% at 5% down and 1.25% at 10% down. After first use the no-money-down fee is 3.3%. Veterans who get disability compensation don't pay it.</p></div>
+    </div>
+    <details class="bah">
+      <summary>2026 BAH for the Eglin AFB housing area, every grade</summary>
+      <div class="scroll"><table><thead><tr><th>Grade</th><th>With dependents</th><th>Without</th></tr></thead><tbody id="bah-t"></tbody></table></div>
+      <p class="note">Monthly rates effective January 1, 2026. The 2027 rates take effect January 1, 2027; check yours on the DoD BAH calculator.</p>
+    </details>
+  </div>
+</section>
+
+<style>
+.cta{background:var(--sea);color:#fff}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.cta h2{font-family:"Saira Stencil One","Public Sans",sans-serif;font-weight:400;font-size:clamp(30px,4.4vw,46px)}
+.cta p{margin:10px 0 0;color:#e9e2ef;max-width:52ch}
+.who{background:#fff;color:#241b33;border-radius:12px;padding:20px}
+.who b{display:block;font-size:18px}
+.who span{display:block;color:#5e5468;font-size:14px}
+.who a{color:#b93c29;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:8px;border:0;background:#b93c29;color:#fff;font-weight:700;cursor:pointer;margin-top:16px}
+.btn:hover{filter:brightness(1.07)}
+#copied{margin-left:10px;font-size:14px;color:#e9e2ef}
+footer{font-size:13px;color:var(--soft)}
+footer p{margin:0 0 6px;max-width:90ch}
+@media(max-width:760px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cta" aria-labelledby="c-h">
+  <div class="wrap">
+    <div>
+      <h2 id="c-h">Want a local set of eyes on it?</h2>
+      <p>I'm a Realtor here in Okaloosa County. Send me your plan and report date and I'll pull homes inside your budget, or a rent and sale estimate for the home you're leaving.</p>
+      <button class="btn" type="button" id="copy">Copy my plan</button><span id="copied" role="status"></span>
+    </div>
+    <div class="who">
+      <b>Lindsey Howard</b>
+      <span>Sales Associate, eXp Realty</span>
+      <p style="margin:12px 0 0;color:#241b33">Call or text <a href="tel:+18505335877">(850) 533-5877</a></p>
+      <p style="margin:6px 0 0;color:#241b33">Email <a href="mailto:lindsey.howard.re@outlook.com">lindsey.howard.re@outlook.com</a></p>
+      <p style="margin:6px 0 0;color:#241b33"><a href="/">lindseykhoward.com</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Estimates only, for planning. Not a loan approval, tax advice or a guarantee of value or rent. BAH: Defense Travel Management Office 2026 rates for the Eglin AFB, FL housing area. Funding fee: VA.gov. Homestead and renting: Florida Department of Revenue. Home-sale rule: IRS Topic 701.</p>
+    <p>Lindsey Howard, Sales Associate, eXp Realty. Your inputs stay in this browser.</p>
+  </div>
+</footer>
+
+<script>
+{
+const BAH=[["E-1",2340,2007],["E-2",2340,2007],["E-3",2340,2007],["E-4",2340,2007],["E-5",2433,2157],["E-6",2526,2250],["E-7",2841,2340],["E-8",3189,2457],["E-9",3447,2586],["W-1",2544,2322],["W-2",2985,2454],["W-3",3414,2589],["W-4",3456,2604],["W-5",3516,2922],["O-1E",2910,2430],["O-2E",3351,2514],["O-3E",3468,2601],["O-1",2451,2244],["O-2",2523,2406],["O-3",3399,2592],["O-4",3528,2865],["O-5",3612,3066],["O-6",3642,3393],["O-7+",3669,3453]];
+const SCHOOL_MILLS=5.3;
+const KEY="pcs-planner-v1";
+const $=id=>document.getElementById(id);
+const usd=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");
+const pad=n=>String(n).padStart(2,"0");
+const isoLocal=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parseLocal=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmtDay=d=>d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+
+const def={mode:"in",grade:"E-6",dep:1,extra:300,use:"first",rate:6.5,down:0,ins:3000,hoa:0,mill:11,
+  val:385000,bal:290000,orate:4.25,pi:1750,tih:550,rent:2400,mgmt:10,keep:8,app:3,sc:8,yrs:5,lived:true,
+  rnltd:isoLocal(addDays(new Date(),120)),done:{}};
+let S=Object.assign({},def);
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)S=Object.assign({},def,saved,{done:Object.assign({},saved.done||{})})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+$("grade").innerHTML=BAH.map(r=>`<option value="${r[0]}">${r[0]}</option>`).join("");
+const numIds=["extra","rate","down","ins","hoa","mill","val","bal","orate","pi","tih","rent","mgmt","keep","app","sc","yrs"];
+const fill=()=>{numIds.forEach(id=>$(id).value=S[id]);$("grade").value=S.grade;$("lived").checked=!!S.lived;$("rnltd").value=S.rnltd;
+  document.querySelectorAll("[data-dep]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.dep===S.dep)));
+  document.querySelectorAll("[data-use]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.use===S.use)));};
+const v=id=>{const n=parseFloat($(id).value);return isFinite(n)?n:0};
+
+function fundingFee(use,downPct){if(use==="ex")return 0;if(downPct>=10)return .0125;if(downPct>=5)return .015;return use==="sub"?.033:.0215}
+function payFactor(ratePct){const r=ratePct/1200;return r>0?r/(1-Math.pow(1+r,-360)):1/360}
+
+function calcIn(){
+  const row=BAH.find(r=>r[0]===S.grade)||BAH[5];const bah=S.dep?row[1]:row[2];
+  const budget=bah+Math.max(0,S.extra),dp=Math.min(Math.max(S.down,0),50)/100,ff=fundingFee(S.use,S.down),k=payFactor(S.rate);
+  const m=Math.max(S.mill,0),fixed=S.ins/12+S.hoa;
+  const credit=25000*(2*m-Math.min(SCHOOL_MILLS,m))/12000;
+  let price=(budget-fixed+credit)/((1-dp)*(1+ff)*k+m/12000);
+  if(price<50000)price=(budget-fixed)/((1-dp)*(1+ff)*k);
+  price=Math.max(0,Math.floor(price/1000)*1000);
+  const loan=price*(1-dp),fee=loan*ff,pandi=(loan+fee)*k;
+  const taxY=price>50000?(price-25000)*m/1000-25000*(m-Math.min(SCHOOL_MILLS,m))/1000:Math.max(0,price-25000)*m/1000;
+  const tax=Math.max(0,taxY)/12;
+  return{bah,budget,price,loan,fee,ff,pandi,tax,ins:S.ins/12,hoa:S.hoa,dp};
+}
+function renderIn(){
+  const c=calcIn(),total=c.pandi+c.tax+c.ins+c.hoa;
+  $("in-lede").textContent=`With ${S.grade} BAH of ${usd(c.bah)} a month${S.extra>0?` plus ${usd(S.extra)} of your own`:""}, homes up to about`;
+  $("in-price").textContent=usd(c.price);
+  $("in-sub").innerHTML=`keep the full monthly payment near <b class="num">${usd(c.budget)}</b>.`;
+  const parts=[["Principal and interest",c.pandi,"var(--sea)"],["Property tax",c.tax,"var(--tape)"],["Insurance",c.ins,"#f3b33d"],["HOA",c.hoa,"var(--soft)"]].filter(p=>p[1]>0.5);
+  const cap=Math.max(c.budget,total);
+  $("in-bar").innerHTML=parts.map(p=>`<div style="width:${(p[1]/cap*100).toFixed(2)}%;background:${p[2]}"></div>`).join("");
+  $("in-cap").textContent=usd(c.budget)+" a month";
+  $("in-leg").innerHTML=parts.map(p=>`<li><i style="background:${p[2]}"></i><span>${p[0]}</span><b class="num">${usd(p[1])}</b></li>`).join("");
+  $("in-sum").innerHTML=[["Down payment",usd(c.price*c.dp)],["VA funding fee, added to the loan",c.ff?`${usd(c.fee)} (${(c.ff*100).toFixed(2)}%)`:"None"],["Loan amount with fee",usd(c.loan+c.fee)],["Monthly payment",usd(total)]].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join("");
+  const rows=BAH.map(r=>`<tr class="${r[0]===S.grade?"me":""}"><td>${r[0]}</td><td class="num">${usd(r[1])}</td><td class="num">${usd(r[2])}</td></tr>`).join("");
+  $("bah-t").innerHTML=rows;
+}
+
+function calcOut(){
+  const sell=S.val*(1-S.sc/100)-S.bal;
+  const r=S.orate/1200,yrs=Math.round(Math.min(Math.max(S.yrs,1),10));
+  const flow=S.rent*(1-(S.mgmt+S.keep)/100)-S.pi-S.tih;
+  let bal=S.bal;for(let i=0;i<yrs*12&&bal>0;i++){bal=Math.max(0,bal*(1+r)-S.pi)}
+  const later=S.val*Math.pow(1+S.app/100,yrs),saleLater=later*(1-S.sc/100)-bal,rent=flow*12*yrs+saleLater;
+  return{sell,flow,yrs,bal,later,saleLater,rent};
+}
+function renderOut(){
+  const c=calcOut();$("yrs-v").textContent=`${c.yrs} ${c.yrs===1?"year":"years"}`;
+  $("h-rent").textContent=`Rent ${c.yrs} ${c.yrs===1?"year":"years"}, then sell`;
+  $("v-sell").textContent=usd(c.sell);$("v-rent").textContent=usd(c.rent);
+  const top=Math.max(Math.abs(c.sell),Math.abs(c.rent),1);
+  $("m-sell").style.width=(Math.max(c.sell,0)/top*100)+"%";$("m-rent").style.width=(Math.max(c.rent,0)/top*100)+"%";
+  $("b-sell").classList.toggle("win",c.sell>=c.rent);$("b-rent").classList.toggle("win",c.rent>c.sell);
+  const diff=Math.abs(c.rent-c.sell);
+  $("out-lede").textContent=c.rent>c.sell?`Renting it out looks ${usd(diff)} better after ${c.yrs} ${c.yrs===1?"year":"years"}, if the numbers below hold.`:`Selling now leaves you ${usd(diff)} ahead of renting for ${c.yrs} ${c.yrs===1?"year":"years"}.`;
+  $("out-sum").innerHTML=[["Cash in hand if you sell now",usd(c.sell)],["Rent cash flow each month",usd(c.flow)],[`Rent cash flow over ${c.yrs} ${c.yrs===1?"year":"years"}`,usd(c.flow*12*c.yrs)],[`Home value in ${c.yrs} ${c.yrs===1?"year":"years"}`,usd(c.later)],["Loan balance then",usd(c.bal)],["Cash from that later sale",usd(c.saleLater)]].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join("");
+  const flags=[];
+  if(c.flow<0)flags.push(`The rent doesn't cover the house: you'd pay ${usd(-c.flow)} a month out of pocket.`);
+  if(!S.lived)flags.push("Without 2 of the last 5 years living there, the gain on a sale may be taxable.");
+  else if(c.yrs>3)flags.push(`Selling more than 3 years after you move out normally ends the tax-free sale. On qualified extended duty you can pause that clock for up to 10 years, so check with a tax pro before year 3.`);
+  $("out-flag").textContent=flags.join(" ");
+}
+
+const STEPS={
+  in:[[-100,"Get your VA Certificate of Eligibility and a preapproval","Your lender can pull the COE. Preapprove at your real budget, not the maximum."],
+      [-90,"Book your household goods move","Schedule on DPS through move.mil. Summer dates fill first."],
+      [-75,"Pick the areas that fit your commute","Crestview and Niceville for Eglin and Duke Field, Mary Esther and Fort Walton Beach for Hurlburt."],
+      [-60,"House-hunting trip or video tours","Ask your unit about permissive TDY for house hunting."],
+      [-50,"Go under contract","Allow about 45 days for the VA appraisal, inspection and loan."],
+      [-7,"Close on the home","Remote signing is possible if you're still at your old base. Then file your Florida homestead exemption."],
+      [0,"Report day","Sign in and settle in."]],
+  out:[[-120,"Decide: sell or rent","Get a market value and a rent estimate for the home."],
+       [-100,"Book your household goods move","Schedule on DPS through move.mil before peak season fills."],
+       [-90,"List the home, or line up a property manager","Pre-listing repairs and photos come first."],
+       [-60,"Under contract, or a lease signed","Florida closings usually take 30 to 45 days."],
+       [-21,"Packout and final walk-through","Leave keys, garage remotes and manuals for the buyer or tenant."],
+       [-14,"Close or hand over the keys","You can sign remotely if you've already left."],
+       [0,"Report to your new duty station","Arrival day."]]
+};
+function renderSteps(){
+  const list=STEPS[S.mode],valid=/^\d{4}-\d{2}-\d{2}$/.test(S.rnltd||"");
+  const rd=valid?parseLocal(S.rnltd):addDays(new Date(),120),today=parseLocal(isoLocal(new Date()));
+  $("tl-p").textContent=S.mode==="in"?"Dates for buying here, set by your report-no-later-than date. Tick steps off as you go.":"Dates for selling or renting before you leave. Tick steps off as you go.";
+  $("steps").innerHTML=list.map((s,i)=>{const d=addDays(rd,s[0]),id=S.mode+i,days=Math.round((d-today)/864e5);
+    const when=days===0?"Today":days>0?`In ${days} ${days===1?"day":"days"}`:`${-days} ${days===-1?"day":"days"} ago`;
+    const cls=[S.done[id]?"done":"",days<0&&!S.done[id]?"past":"",s[0]===0?"last":""].join(" ");
+    return `<li class="${cls}"><div class="d num">${fmtDay(d)}<small>${when}</small></div><div><h3>${s[1]}</h3><p>${s[2]}</p></div><input class="tick" type="checkbox" data-step="${id}" aria-label="Done: ${s[1]}" ${S.done[id]?"checked":""}></li>`}).join("");
+}
+
+function setMode(m){S.mode=m;["in","out"].forEach(k=>{$(k).hidden=k!==m;$("tab-"+k).setAttribute("aria-selected",String(k===m))});renderSteps();save()}
+function renderAll(){renderIn();renderOut();renderSteps()}
+
+document.querySelectorAll("[role=tab]").forEach(t=>t.addEventListener("click",()=>setMode(t.id.slice(4))));
+document.querySelector("[role=tablist]").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const m=S.mode==="in"?"out":"in";setMode(m);$("tab-"+m).focus()}});
+numIds.forEach(id=>$(id).addEventListener("input",()=>{S[id]=v(id);renderAll();save()}));
+$("grade").addEventListener("change",()=>{S.grade=$("grade").value;renderAll();save()});
+$("lived").addEventListener("change",()=>{S.lived=$("lived").checked;renderOut();save()});
+$("rnltd").addEventListener("input",()=>{S.rnltd=$("rnltd").value;renderSteps();save()});
+document.querySelectorAll("[data-dep]").forEach(b=>b.addEventListener("click",()=>{S.dep=+b.dataset.dep;fill();renderIn();save()}));
+document.querySelectorAll("[data-use]").forEach(b=>b.addEventListener("click",()=>{S.use=b.dataset.use;fill();renderIn();save()}));
+$("steps").addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.step;if(!id)return;S.done[id]=e.target.checked;renderSteps();save()});
+document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>e.preventDefault()));
+
+$("copy").addEventListener("click",async()=>{
+  const lines=[];
+  if(S.mode==="in"){const c=calcIn();lines.push(`PCSing to Okaloosa County. ${S.grade} ${S.dep?"with":"without"} dependents, BAH ${usd(c.bah)}/mo.`,`Target payment ${usd(c.budget)}/mo, VA ${S.use==="ex"?"exempt":S.use==="sub"?"subsequent use":"first use"}, ${S.down}% down, ${S.rate}% rate.`,`Price range up to about ${usd(c.price)}.`)}
+  else{const c=calcOut();lines.push(`PCSing out of Okaloosa County. Home worth about ${usd(S.val)}, owe ${usd(S.bal)}.`,`Sell now: about ${usd(c.sell)}. Rent ${c.yrs} yrs then sell: about ${usd(c.rent)}. Rent cash flow ${usd(c.flow)}/mo at ${usd(S.rent)} rent.`)}
+  lines.push(`Report no later than: ${S.rnltd}.`);
+  try{await navigator.clipboard.writeText(lines.join("\n"));$("copied").textContent="Copied. Paste it into an email to me."}
+  catch(e){$("copied").textContent="Couldn't copy here. Email me your report date and pay grade instead."}
+});
+
+fill();setMode(S.mode);renderAll();
+}
+</script>
+</body>
+</html>

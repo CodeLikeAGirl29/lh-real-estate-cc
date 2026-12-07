@@ -2,26 +2,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { List } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
-export default function TableOfContents({ containerId }) {
-  const [items, setItems] = useState([]);
+/**
+ * Contents for a long article. `items` comes from the server (see
+ * getHeadings in BlogPostClient.jsx), so the list is in the first paint;
+ * this component only tracks which heading is on screen. Desktop gets a
+ * slim rail (the parent makes it sticky); phones and tablets get a
+ * collapsible "In this article" box above the text.
+ */
+export default function TableOfContents({ items = [], containerId }) {
   const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    const headings = Array.from(container.querySelectorAll("h2, h3"));
-
-    setItems(
-      headings.map((heading) => ({
-        id: heading.id,
-        text: heading.textContent ?? "",
-        level: heading.tagName === "H2" ? 2 : 3,
-      })),
-    );
-
+    const headings = Array.from(container.querySelectorAll("h2[id], h3[id]"));
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -37,33 +34,53 @@ export default function TableOfContents({ containerId }) {
 
   if (items.length < 2) return null;
 
-  return (
-    <nav
-      aria-label="Table of contents"
-      className="corner-marks border border-muted/20 bg-surface p-6"
-    >
-      <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
-        <List className="h-3.5 w-3.5" />
-        On This Page
-      </div>
-      <ul className="mt-4 space-y-1 border-l border-muted/20">
-        {items.map((item) => (
+  const list = (onPick) => (
+    <ul className="space-y-0.5 border-l border-foreground/10">
+      {items.map((item) => {
+        const active = activeId === item.id;
+        return (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className={`block border-l-2 py-1 text-sm transition-colors ${
-                item.level === 3 ? "pl-8 text-[13px]" : "pl-4"
+              onClick={onPick}
+              aria-current={active ? "location" : undefined}
+              className={`-ml-px block border-l-2 py-1.5 pr-2 text-[0.9375rem] leading-snug transition-colors ${
+                item.level === 3 ? "pl-7 text-sm" : "pl-4"
               } ${
-                activeId === item.id
-                  ? "border-reef font-semibold text-reef"
+                active
+                  ? "border-coral font-semibold text-foreground"
                   : "border-transparent text-muted hover:text-foreground"
               }`}
             >
               {item.text}
             </a>
           </li>
-        ))}
-      </ul>
-    </nav>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <>
+      {/* Phones and tablets */}
+      <details className="group rounded-xl bg-surface lg:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+          In this article
+          <ChevronDown
+            className="h-4 w-4 text-muted transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <nav aria-label="In this article" className="px-4 pb-4">
+          {list((e) => e.currentTarget.closest("details")?.removeAttribute("open"))}
+        </nav>
+      </details>
+
+      {/* Desktop rail */}
+      <nav aria-label="On this page" className="hidden lg:block">
+        <p className="mb-3 text-sm font-semibold text-foreground">On this page</p>
+        {list()}
+      </nav>
+    </>
   );
 }

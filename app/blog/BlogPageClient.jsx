@@ -125,7 +125,7 @@ export default function BlogPageClient({ posts }) {
                 variants={item}
                 whileHover={{
                   y: -8,
-                  boxShadow: "0 12px 28px -10px rgba(20,143,126,0.35)",
+                  boxShadow: "0 12px 28px -10px rgba(199,67,47,0.3)",
                 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
                 className="group frame surface-section relative flex flex-col border border-muted/10 transition-[colors,filter] duration-500 hover:border-reef/50 hover:brightness-110"

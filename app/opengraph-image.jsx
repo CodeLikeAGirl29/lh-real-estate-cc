@@ -18,8 +18,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#101113",
-          color: "#ECE9E4",
+          background: "#241B33",
+          color: "#FFFFFF",
           fontFamily: "sans-serif",
         }}
       >
@@ -28,7 +28,7 @@ export default function OpengraphImage() {
             display: "flex",
             fontSize: 26,
             letterSpacing: 6,
-            color: "#9a722d",
+            color: "#F3B33D",
             textTransform: "uppercase",
           }}
         >
@@ -45,12 +45,12 @@ export default function OpengraphImage() {
               fontSize: 76,
               fontWeight: 800,
               lineHeight: 1.05,
-              color: "#4a7fb3",
+              color: "#FF8A73",
             }}
           >
             Clear coast.
           </div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 32, color: "#8A8D93" }}>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 32, color: "#D9CFE0" }}>
             BAH, flood zones, and true monthly cost for Emerald Coast buyers
           </div>
         </div>
@@ -60,8 +60,8 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             fontSize: 26,
-            color: "#8A8D93",
-            borderTop: "2px solid #2a2d31",
+            color: "#D9CFE0",
+            borderTop: "2px solid #4A3D5C",
             paddingTop: 24,
           }}
         >
