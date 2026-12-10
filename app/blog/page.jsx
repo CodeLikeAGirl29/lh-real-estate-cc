@@ -30,6 +30,24 @@ export const metadata = {
   },
 };
 
+// The list only needs each post's card details. Sending the full MDX body
+// of every post to the browser would bloat the page for nothing.
+function toCard(post) {
+  const words = post.content.trim().split(/\s+/).length;
+  return {
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    date: post.date,
+    category: post.category,
+    tags: post.tags ?? [],
+    permalink: post.permalink,
+    coverImage: post.coverImage ?? null,
+    coverAlt: post.coverAlt ?? null,
+    readTime: Math.max(1, Math.round(words / 200)),
+  };
+}
+
 export default function BlogPage() {
   const posts = getPublishedPosts();
 
@@ -62,7 +80,7 @@ export default function BlogPage() {
           ])
         )}
       />
-      <BlogPageClient posts={posts} />
+      <BlogPageClient posts={posts.map(toCard)} />
     </>
   );
 }
